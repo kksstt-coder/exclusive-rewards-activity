@@ -1,7 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, ChartNoAxesColumnIncreasing, ChevronRight, FileText, Gift, Wallet, Zap } from 'lucide-react';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import chest from '@/assets/reward-chest.asset.json';
 
 export const Route = createFileRoute('/')({
@@ -41,45 +39,32 @@ function Sparkline({ negative, id }: { negative: boolean; id: string }) {
 }
 
 function Dashboard() {
-  const [panel, setPanel] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
-  return <main className="dashboard" data-testid={ready ? 'dashboard-ready' : 'dashboard'}>
+  return <main className="dashboard" data-testid="dashboard">
     <h1 className="sr-only">Trading Dashboard</h1>
     <nav className="quick-nav" aria-label="Quick access">
       {[{ name: 'Market', icon: ChartNoAxesColumnIncreasing }, { name: 'Wallet', icon: Wallet }, { name: 'Orders', icon: FileText }, { name: 'Rewards', icon: Gift }].map(({ name, icon: Icon }) =>
-        <button key={name} className="nav-tile" onClick={() => setPanel(name)}><span className="icon-orb"><Icon strokeWidth={2.4}/></span><span>{name}</span></button>
+        <button type="button" key={name} className="nav-tile"><span className="icon-orb"><Icon strokeWidth={2.4}/></span><span>{name}</span></button>
       )}
     </nav>
 
-    <section className="market-card glow-card" aria-labelledby="market-heading">
-      <header className="section-header"><h2 id="market-heading"><ChartNoAxesColumnIncreasing className="gold-icon"/>Market Overview</h2><button className="view-all" aria-label="View all markets" onClick={() => setPanel('Market')}>View All <ChevronRight/></button></header>
-      <div className="market-list">{markets.map(market => <button key={market.symbol} className="market-row" aria-label={`View ${market.name}`} onClick={() => setPanel(market.symbol)}>
+    <section className="market-card panel-card" aria-labelledby="market-heading">
+      <header className="section-header"><h2 id="market-heading"><ChartNoAxesColumnIncreasing className="gold-icon"/>Market Overview</h2><button type="button" className="view-all" aria-label="View all markets">View All <ChevronRight/></button></header>
+      <div className="market-list">{markets.map(market => <button type="button" key={market.symbol} className="market-row" aria-label={`View ${market.name}`}>
         <Coin type={market.type}/><span className="market-symbol">{market.symbol}</span><span className="market-price">{market.price}</span><span className={`change-pill ${market.negative ? 'negative' : ''}`}><span>{market.negative ? '▼' : '▲'}</span> {market.change}</span><Sparkline negative={market.negative} id={market.symbol}/>
       </button>)}</div>
     </section>
 
-    <section className="reward-card glow-card" aria-labelledby="reward-heading">
+    <section className="reward-card panel-card" aria-labelledby="reward-heading">
       <div className="treasure-art"><img src={chest.url} alt="A blue and gold treasure chest overflowing with gold coins" fetchPriority="high"/></div>
       <div className="reward-copy"><h2 id="reward-heading">Exclusive <span>Rewards</span></h2><p>Get more benefits<br/>on every trade!</p></div>
-      <button className="claim-button" onClick={() => setPanel('Exclusive Rewards')}>Claim Now <ChevronRight/></button>
+      <button type="button" className="claim-button">Claim Now <ChevronRight/></button>
       <span className="gold-ribbon" aria-hidden="true"/>
     </section>
 
     <section className="activity-card" aria-labelledby="activity-heading">
-      <header className="section-header"><h2 id="activity-heading"><Zap className="gold-icon" fill="currentColor"/>Recent Activity</h2><button className="view-all activity-view" aria-label="View all recent activity" onClick={() => setPanel('Recent Activity')}>View All <ArrowRight/></button></header>
-      <button className="activity-row" onClick={() => setPanel('Deposit Success')} aria-label="View deposit details"><span className="deposit-icon"><ArrowDown/></span><span className="activity-label">Deposit Success</span><span className="deposit-amount">+100.00 USDT</span><span className="activity-time">2 mins ago</span></button>
+      <header className="section-header"><h2 id="activity-heading"><Zap className="gold-icon" fill="currentColor"/>Recent Activity</h2><button type="button" className="view-all activity-view" aria-label="View all recent activity">View All <ArrowRight/></button></header>
+      <button type="button" className="activity-row" aria-label="View deposit details"><span className="deposit-icon"><ArrowDown/></span><span className="activity-label">Deposit Success</span><span className="deposit-amount">+100.00 USDT</span><span className="activity-time">2 mins ago</span></button>
     </section>
 
-    <Dialog open={panel !== null} onOpenChange={open => { if (!open) setPanel(null); }}>
-      <DialogContent className="detail-dialog"><DialogHeader><DialogTitle>{panel}</DialogTitle><DialogDescription>Dashboard preview · Sample data</DialogDescription></DialogHeader>
-        {panel === 'Market' ? <div className="dialog-market-list">{markets.map(m => <div className="dialog-market-row" key={m.symbol}><span><strong>{m.symbol}</strong><small>{m.name}</small></span><strong>{m.price}</strong><span className={m.negative ? 'text-destructive' : 'text-success'}>{m.change}</span></div>)}</div>
-        : panel === 'Recent Activity' || panel === 'Deposit Success' ? <div className="deposit-details"><span className="deposit-icon"><ArrowDown/></span><h3>Deposit Success</h3><strong>+100.00 USDT</strong><p>Completed · 2 mins ago</p><small>This is sample activity, not a real transaction.</small></div>
-        : panel === 'Rewards' || panel === 'Exclusive Rewards' ? <div className="reward-details"><Gift className="gold-icon"/><h3>Exclusive Rewards</h3><p>Get more benefits on every trade!</p><small>This is a design preview. Reward claiming is not connected yet.</small></div>
-        : panel === 'Wallet' ? <div className="empty-details"><Wallet className="gold-icon"/><h3>Your wallet</h3><p>Wallet balances will appear here when a trading account is connected.</p></div>
-        : panel === 'Orders' ? <div className="empty-details"><FileText className="gold-icon"/><h3>No orders yet</h3><p>Your trading orders will appear here when an account is connected.</p></div>
-        : <div className="asset-details">{markets.filter(m => m.symbol === panel).map(m => <div key={m.symbol}><Coin type={m.type}/><h3>{m.name}</h3><strong>{m.price}</strong><p className={m.negative ? 'text-destructive' : 'text-success'}>{m.change}</p><small>Illustrative price · Not a live market feed</small></div>)}</div>}
-      </DialogContent>
-    </Dialog>
   </main>;
 }
