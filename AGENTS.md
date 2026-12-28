@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep this dashboard on the TanStack Start index route, with semantic visual tokens in src/styles.css; it is a presentation preview with illustrative financial data, not a connected trading service.
+- Store app media as Lovable Assets JSON pointers rather than committed image binaries to keep the repository lightweight.
