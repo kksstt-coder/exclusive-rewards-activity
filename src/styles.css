@@ -54,10 +54,6 @@ button { font: inherit; cursor: default; color: inherit; }
 button:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
 .dashboard { width: min(100% - 48px, 1000px); margin: 36px auto 60px; }
 .quick-nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin-bottom: 32px; }
-.nav-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 8px; height: 180px; border: 1px solid var(--electric); border-radius: 36px; background: var(--panel-gradient);  font-size: 28px; font-weight:600; transition: border-color .2s, transform .2s; }
-.nav-tile:first-child, .nav-tile:last-child { border-bottom-color:var(--cyan);  }
-.icon-orb { width: 104px; height:104px; border-radius:50%; background:radial-gradient(circle at 40% 20%,var(--secondary),var(--card) 75%);  display:grid; place-items:center; }
-.icon-orb svg { width:64px; height:64px; color:var(--primary);  }
 .panel-card { border:2px solid var(--electric); border-bottom-color:var(--cyan); border-left-color:var(--cyan); border-radius:36px; background:var(--panel-gradient);  overflow:hidden; position:relative; }
 .market-card { padding: 22px 34px 12px; }
 .section-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -96,30 +92,17 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
 .claim-button { position:absolute; right:27px; bottom:28px; z-index:2; border:1px solid var(--primary); display:flex; align-items:center; gap:4px; border-radius:40px; padding:13px 22px; color:var(--background); font-weight:700; font-size:27px; background:linear-gradient(var(--foreground),var(--primary) 32%,var(--gold-deep));  }
 .claim-button svg { width:25px; height:25px; }
 .gold-ribbon { opacity:.35; position:absolute; width:80%; height:1px; right:-11%; bottom:43%; background:linear-gradient(90deg,transparent,var(--gold-deep),var(--primary)); transform:rotate(-29deg);  pointer-events:none; }
-.activity-card { margin-top:32px; padding:30px 36px 33px; border:2px solid var(--gold-border); border-radius:42px; background:linear-gradient(var(--secondary),var(--card) 55%,var(--background)); }
-.activity-view { color:var(--primary); }
-.activity-row { width:100%; display:grid; grid-template-columns:65px minmax(0,1fr) auto auto; gap:20px; align-items:center; background:none; border:0; text-align:left; padding:32px 0 0; }
-.deposit-icon { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--success),var(--success-dark)); display:grid; place-items:center; }
-.deposit-icon svg { width:36px; height:36px; }
-.activity-label { font-size:32px; white-space:nowrap; }
-.deposit-amount { font-size:31px; font-weight:700; color:var(--success); white-space:nowrap; }
-.activity-time { font-size:29px; color:var(--muted-foreground); white-space:nowrap; }
 @media (max-width:1050px) and (min-width:601px) {
   .market-row { grid-template-columns:60px minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.05fr) minmax(0,1fr); gap:12px; }
   .market-symbol,.market-price { font-size:26px; }
   .coin { width:60px; height:60px; }
   .change-pill { font-size:23px; }
   .reward-copy h2 { font-size:34px; }
-  .activity-row { gap:14px; grid-template-columns:56px 1fr auto auto; }
   .activity-label,.deposit-amount { font-size:25px; }
-  .activity-time { font-size:22px; }
 }
 @media (max-width:600px) {
   .dashboard { width:calc(100% - 24px); margin:10px auto 16px; }
   .quick-nav { gap:7px; margin-bottom:12px; }
-  .nav-tile { height:76px; border-radius:18px; gap:4px; font-size:15px; }
-  .icon-orb { width:48px; height:48px; }
-  .icon-orb svg { width:31px; height:31px; }
   .panel-card { border-radius:20px; border-width:1px; }
   .market-card { padding:12px 13px 5px; }
   .section-header h2 { font-size:19px; gap:7px; letter-spacing:-.5px; }
@@ -147,14 +130,6 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
   .reward-copy p { font-size:15px; }
   .claim-button { right:11px; bottom:12px; font-size:14px; padding:7px 10px; gap:0; }
   .claim-button svg { width:17px; height:17px; }
-  .activity-card { margin-top:12px; border-radius:24px; padding:14px 14px 15px; border-width:1px; }
-  .activity-card .section-header h2 { font-size:20px; gap:9px; }
-  .activity-row { grid-template-columns:32px minmax(0,1fr) auto; column-gap:10px; row-gap:3px; padding-top:16px; }
-  .deposit-icon { width:32px; height:32px; grid-row:span 2; }
-  .deposit-icon svg { width:22px; height:22px; }
-  .activity-label { font-size:16px; }
-  .deposit-amount { font-size:16px; }
-  .activity-time { grid-column:3; font-size:12px; justify-self:end; }
 }
 @media (max-width:370px) {
   .dashboard { width:calc(100% - 16px); }
@@ -175,21 +150,88 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
   .change-pill { font-size:18px; }
   .reward-copy h2 { font-size:27px; }
   .reward-copy p { font-size:23px; }
-  .activity-row { grid-template-columns:48px minmax(0,1fr) auto; gap:12px; }
   .activity-label,.deposit-amount { font-size:22px; }
-  .activity-time { grid-column:3; font-size:17px; justify-self:end; }
-  .activity-row .deposit-icon { width:48px; height:48px; grid-row:span 2; }
 }
 
 .dashboard { line-height:1.2; }
 @media (max-width:600px) {
   .market-row { min-height:44px; padding:6px 0; }
   .reward-card { height:112px; }
-  .activity-card { padding:12px 14px; }
-  .activity-row { padding-top:14px; }
 }
 @media (max-width:600px) {
   .reward-copy { padding-top:12px; }
   .reward-copy p { font-size:13px; line-height:1.15; }
   .claim-button { font-size:13px; padding:6px 10px; bottom:8px; }
+}
+
+/* Quiet, uniform quick-access tiles and a clearly grouped transaction card. */
+.nav-tile {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; height:160px; border:1px solid color-mix(in oklch,var(--border) 70%,var(--card));
+  border-radius:24px; background:linear-gradient(150deg,var(--secondary),var(--card) 75%);
+  font-size:25px; font-weight:600; letter-spacing:.1px;
+}
+.icon-orb {
+  width:76px; height:76px; display:grid; place-items:center; border-radius:22px;
+  border:1px solid color-mix(in oklch,var(--primary) 18%,transparent);
+  background:color-mix(in oklch,var(--primary) 7%,var(--card));
+}
+.icon-orb svg { width:42px; height:42px; color:var(--primary); }
+.activity-card {
+  margin-top:32px; padding:26px 30px; border-radius:28px;
+  border:1px solid color-mix(in oklch,var(--border) 65%,var(--card));
+  background:linear-gradient(135deg,var(--card),var(--background));
+}
+.activity-card .section-header h2 { font-size:30px; letter-spacing:-.6px; gap:12px; }
+.activity-card .section-header .gold-icon { width:30px; height:30px; }
+.activity-view { color:var(--primary); font-size:20px; gap:8px; }
+.activity-view svg { width:22px; height:22px; }
+.activity-row {
+  width:100%; display:grid; grid-template-columns:56px minmax(0,1fr) auto;
+  gap:18px; align-items:center; text-align:left; margin-top:22px; padding:20px;
+  border:1px solid color-mix(in oklch,var(--success) 16%,var(--card)); border-radius:18px;
+  background:color-mix(in oklch,var(--success) 4%,var(--background));
+}
+.deposit-icon {
+  display:grid; place-items:center; width:56px; height:56px; border-radius:17px;
+  color:var(--success); background:color-mix(in oklch,var(--success) 13%,var(--card));
+  border:1px solid color-mix(in oklch,var(--success) 25%,transparent);
+}
+.deposit-icon svg { width:29px; height:29px; }
+.activity-info { min-width:0; display:flex; flex-direction:column; gap:7px; }
+.activity-label { font-size:25px; font-weight:600; white-space:nowrap; }
+.activity-time { font-size:18px; color:var(--muted-foreground); white-space:nowrap; }
+.activity-value { display:flex; align-items:center; gap:12px; }
+.deposit-amount { font-size:27px; font-weight:700; color:var(--success); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.deposit-amount span { font-size:.72em; font-weight:500; }
+.activity-check { width:20px; height:20px; color:var(--success); }
+@media (max-width:800px) and (min-width:601px) {
+  .activity-label { font-size:22px; }
+  .deposit-amount { font-size:23px; }
+}
+@media (max-width:600px) {
+  .quick-nav { gap:8px; }
+  .nav-tile { height:76px; gap:7px; border-radius:16px; font-size:13px; }
+  .icon-orb { width:36px; height:36px; border-radius:11px; }
+  .icon-orb svg { width:23px; height:23px; }
+  .activity-card { margin-top:12px; padding:10px 12px; border-radius:20px; }
+  .activity-card .section-header h2 { font-size:18px; gap:7px; letter-spacing:-.35px; }
+  .activity-card .section-header .gold-icon { width:20px; height:20px; }
+  .activity-view { font-size:12px; gap:4px; }
+  .activity-view svg { width:15px; height:15px; }
+  .activity-row { grid-template-columns:34px minmax(0,1fr) auto; gap:9px; margin-top:8px; padding:8px 9px; border-radius:13px; }
+  .deposit-icon { width:34px; height:34px; border-radius:11px; }
+  .deposit-icon svg { width:20px; height:20px; }
+  .activity-info { gap:4px; }
+  .activity-label { font-size:14px; }
+  .activity-time { font-size:11px; }
+  .deposit-amount { font-size:17px; letter-spacing:-.4px; }
+  .activity-value { gap:5px; }
+  .activity-check { width:13px; height:13px; }
+}
+@media (max-width:370px) {
+  .activity-row { gap:7px; padding:10px 7px; }
+  .activity-label { font-size:12px; }
+  .deposit-amount { font-size:14px; }
+  .activity-check { display:none; }
 }

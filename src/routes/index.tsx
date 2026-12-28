@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ArrowDown, ArrowRight, ChartNoAxesColumnIncreasing, ChevronRight, FileText, Gift, Wallet, Zap } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, ChartNoAxesColumnIncreasing, ChevronRight, FileText, Gift, Wallet, Zap } from 'lucide-react';
 import chest from '@/assets/reward-chest.asset.json';
 
 export const Route = createFileRoute('/')({
@@ -43,7 +43,7 @@ function Dashboard() {
     <h1 className="sr-only">Trading Dashboard</h1>
     <nav className="quick-nav" aria-label="Quick access">
       {[{ name: 'Market', icon: ChartNoAxesColumnIncreasing }, { name: 'Wallet', icon: Wallet }, { name: 'Orders', icon: FileText }, { name: 'Rewards', icon: Gift }].map(({ name, icon: Icon }) =>
-        <button type="button" key={name} className="nav-tile"><span className="icon-orb"><Icon strokeWidth={2.4}/></span><span>{name}</span></button>
+        <button type="button" key={name} className="nav-tile"><span className="icon-orb"><Icon strokeWidth={1.8}/></span><span>{name}</span></button>
       )}
     </nav>
 
@@ -63,7 +63,7 @@ function Dashboard() {
 
     <section className="activity-card" aria-labelledby="activity-heading">
       <header className="section-header"><h2 id="activity-heading"><Zap className="gold-icon" fill="currentColor"/>Recent Activity</h2><button type="button" className="view-all activity-view" aria-label="View all recent activity">View All <ArrowRight/></button></header>
-      <button type="button" className="activity-row" aria-label="View deposit details"><span className="deposit-icon"><ArrowDown/></span><span className="activity-label">Deposit Success</span><span className="deposit-amount">+100.00 USDT</span><span className="activity-time">2 mins ago</span></button>
+      <button type="button" className="activity-row" aria-label="View deposit details"><span className="deposit-icon"><ArrowDown/></span><span className="activity-info"><span className="activity-label">Deposit Success</span><span className="activity-time">2 mins ago</span></span><span className="activity-value"><span className="deposit-amount">+100.00 <span>USDT</span></span><Check className="activity-check" aria-hidden="true"/></span></button>
     </section>
 
   </main>;
